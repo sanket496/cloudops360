@@ -1,0 +1,1496 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #050914;
+  --panel: rgba(12, 23, 43, .78);
+  --cyan: #00e5ff;
+  --blue: #397bff;
+  --purple: #9b5cff;
+  --text: #eaf6ff;
+  --muted: #8297b4;
+  --line: rgba(0, 229, 255, .17);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(35, 86, 190, .20), transparent 38%),
+    radial-gradient(ellipse at 5% 45%, rgba(0, 229, 255, .08), transparent 35%),
+    var(--bg) !important;
+  color: var(--text) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(0,229,255,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.10) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  right: -150px;
+  top: 20%;
+  border-radius: 50%;
+  background: rgba(0, 174, 255, .10);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+aside, nav, header, main, section, footer {
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  transition: color .25s ease, background .25s ease, border-color .25s ease;
+}
+
+a:hover {
+  color: var(--cyan) !important;
+}
+
+h1, h2, h3 {
+  color: var(--text) !important;
+  letter-spacing: -.04em;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif !important;
+  text-shadow: 0 0 32px rgba(0, 229, 255, .22);
+}
+
+section {
+  scroll-margin-top: 35px;
+}
+
+article, .card, .panel, .metric-card {
+  background: linear-gradient(145deg, rgba(17, 33, 58, .92), rgba(7, 15, 30, .90)) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 38px rgba(0,0,0,.22);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+article:hover, .card:hover, .panel:hover, .metric-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 229, 255, .55) !important;
+  box-shadow: 0 12px 38px rgba(0, 229, 255, .10);
+}
+
+button {
+  border-radius: 10px !important;
+  transition: all .25s ease !important;
+}
+
+button:hover {
+  box-shadow: 0 0 22px rgba(0, 229, 255, .25);
+}
+
+.badge, .status, .tag {
+  border-color: rgba(0, 229, 255, .30) !important;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+@keyframes cyberPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(0,229,255,.12); }
+  50% { box-shadow: 0 0 24px rgba(0,229,255,.28); }
+}
+
+@keyframes cyberFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 768px) {
+  body::before {
+    background-size: 28px 28px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 3.5rem) !important;
+  }
+
+  article, .card, .panel, .metric-card {
+    border-radius: 14px !important;
+  }
+}
+
+/* ===== CLOUDOPS360 HOLOGRAPHIC HERO ===== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  min-height: 430px;
+  padding: 42px;
+  background:
+    radial-gradient(ellipse at 78% 50%, rgba(0,210,255,.13), transparent 42%),
+    linear-gradient(120deg, #0b1830, #071326 70%, #0a2035) !important;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: clamp(30px, 3.5vw, 49px) !important;
+  line-height: 1.2 !important;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  isolation: isolate;
+}
+
+.cloud-core {
+  position: relative;
+  width: 230px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  animation: cloudFloat 5s ease-in-out infinite;
+}
+
+.cloud-svg {
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 20px rgba(0,229,255,.65));
+}
+
+.cloud-glow {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  background: #00cfff;
+  filter: blur(65px);
+  opacity: .3;
+}
+
+.orbit {
+  position: absolute;
+  width: 290px;
+  height: 105px;
+  border: 1px solid rgba(0,229,255,.5);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  box-shadow: 0 0 15px rgba(0,229,255,.13);
+  animation: orbitGlow 4s ease-in-out infinite;
+}
+
+.orbit-two {
+  width: 350px;
+  height: 145px;
+  transform: rotate(35deg);
+  border-color: rgba(83,124,255,.42);
+  animation-delay: 1s;
+}
+
+.orbit-three {
+  width: 220px;
+  height: 280px;
+  transform: rotate(65deg);
+  border-color: rgba(155,92,255,.35);
+  animation-delay: 2s;
+}
+
+.node {
+  position: absolute;
+  z-index: 5;
+  padding: 10px 13px;
+  border: 1px solid rgba(0,229,255,.35);
+  border-radius: 10px;
+  background: rgba(5,17,35,.88);
+  color: #dffaff;
+  font-size: 10px;
+  letter-spacing: .7px;
+  box-shadow: 0 0 22px rgba(0,229,255,.12);
+  backdrop-filter: blur(12px);
+  animation: nodeFloat 4s ease-in-out infinite;
+}
+
+.node span {
+  color: #00e5ff;
+  margin-right: 5px;
+}
+
+.node b {
+  display: block;
+  margin-top: 5px;
+  color: #4de5b1;
+  font-size: 8px;
+}
+
+.node-ec2 { top: 12%; left: 0; }
+.node-vpc { right: 0; top: 22%; animation-delay: 1s; }
+.node-cw { bottom: 13%; left: 8%; animation-delay: 2s; }
+
+.visual-caption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  color: #91a9c6;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.visual-caption span {
+  color: #48e0a0;
+  margin-left: 5px;
+}
+
+@keyframes cloudFloat {
+  0%, 100% { transform: translateY(0) rotateY(-5deg); }
+  50% { transform: translateY(-12px) rotateY(5deg); }
+}
+
+@keyframes nodeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes orbitGlow {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-visual {
+    min-height: 300px;
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero { padding: 25px 18px; }
+  .hero-visual { transform: scale(.85); }
+}
+
+
+/* =========================================
+   CLOUDOPS360 — PREMIUM HERO REDESIGN
+========================================= */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 25px;
+  min-height: 440px;
+  padding: 55px 48px;
+  margin-bottom: 35px;
+  overflow: hidden;
+  border: 1px solid rgba(75, 211, 255, .20);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(24, 125, 255, .16), transparent 42%),
+    linear-gradient(125deg, rgba(10, 25, 49, .98), rgba(5, 13, 29, .97));
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(90, 190, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 190, 255, .045) 1px, transparent 1px);
+  background-size: 35px 35px;
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+
+.hero > .eyebrow,
+.hero > h1,
+.hero > p,
+.hero > .hero-actions {
+  grid-column: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.hero > .eyebrow {
+  align-self: end;
+  margin: 0 0 5px;
+  color: #55dcff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  max-width: 650px;
+  margin: 8px 0 14px;
+  font-size: clamp(36px, 4.1vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  background: linear-gradient(95deg, #f5fcff 5%, #53dfff 55%, #7c9dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero > p {
+  max-width: 490px;
+  color: #a9bbd2;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.hero-visual {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 350px;
+  justify-self: center;
+  margin: 0;
+  transform: none;
+}
+
+.hero-visual .cloud-core {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-visual .visual-caption {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  text-align: center;
+  letter-spacing: 2px;
+  font-size: 9px;
+  color: #91b5d7;
+}
+
+.hero-visual .node {
+  z-index: 3;
+}
+
+@media(max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 38px 28px;
+  }
+
+  .hero > .eyebrow,
+  .hero > h1,
+  .hero > p,
+  .hero > .hero-actions,
+  .hero-visual {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .hero-visual {
+    height: 320px;
+    margin: 5px auto 0;
+  }
+}
+
+@media(max-width: 520px) {
+  .hero {
+    padding: 30px 20px;
+    border-radius: 18px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+    letter-spacing: -1.4px;
+  }
+
+  .hero-visual {
+    transform: scale(.88);
+    transform-origin: center top;
+    margin-bottom: -30px;
+  }
+}
+
+
+/* =========================================
+   CLOUDOPS360 — ULTRA PREMIUM SMART CARDS
+========================================= */
+
+.grid > .card,
+.module-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(74, 220, 255, .17);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(36, 190, 255, .09), transparent 55%),
+    linear-gradient(145deg, #122139 0%, #0b1526 65%, #0a1220 100%);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .035);
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.grid > .card::before,
+.module-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(65, 220, 255, .10) 45%,
+    transparent 75%
+  );
+  transform: translateX(-100%);
+  transition: transform .7s ease, opacity .35s ease;
+}
+
+.grid > .card:hover,
+.module-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(69, 224, 255, .65);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, .3),
+    0 0 24px rgba(27, 192, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.grid > .card:hover::before,
+.module-card:hover::before {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+.grid > .card .card-icon,
+.module-card .card-icon {
+  border: 1px solid rgba(68, 222, 255, .18);
+  background: linear-gradient(145deg, #193e59, #142943);
+  box-shadow: 0 0 0 rgba(47, 211, 255, 0);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.grid > .card:hover .card-icon,
+.module-card:hover .card-icon {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 22px rgba(47, 211, 255, .22);
+}
+
+.grid > .card .card-value {
+  color: #e9f8ff;
+  text-shadow: 0 0 18px rgba(66, 204, 255, .12);
+}
+
+.grid > .card .card-label {
+  letter-spacing: 1.7px;
+}
+
+.grid > .card .card-note {
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid > .card,
+  .module-card,
+  .grid > .card::before,
+  .module-card::before,
+  .grid > .card .card-icon,
+  .module-card .card-icon {
+    transition: none;
+  }
+
+  .grid > .card:hover,
+  .module-card:hover {
+    transform: none;
+  }
+}
+
+/* CLOUDOPS360 — PREMIUM NETWORK ARCHITECTURE */
+.architecture{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(34,211,238,.09),transparent 55%),linear-gradient(145deg,#101d30,#0b1422 75%);border:1px solid rgba(77,220,232,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .3s ease,box-shadow .3s ease}
+.architecture:hover{border-color:rgba(77,220,232,.48);box-shadow:0 15px 40px rgba(0,0,0,.25),0 0 24px rgba(34,211,238,.07)}
+.architecture .card-label{color:#67e8f9;letter-spacing:2px}
+.arch-flow{position:relative;isolation:isolate}
+.arch-node{position:relative;overflow:hidden;border:1px solid rgba(77,220,232,.22);background:linear-gradient(145deg,rgba(22,48,69,.95),rgba(11,24,40,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 22px rgba(0,0,0,.16);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.arch-node::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(103,232,249,.09) 50%,transparent 75%);transform:translateX(-120%);transition:transform .7s ease}
+.arch-node:hover{transform:translateY(-5px);border-color:#67e8f9;box-shadow:0 0 22px rgba(34,211,238,.14)}
+.arch-node:hover::before{transform:translateX(120%)}
+.arch-node .symbol{filter:drop-shadow(0 0 9px rgba(34,211,238,.65))}
+.flow-arrow{text-shadow:0 0 12px rgba(34,211,238,.75);animation:architecturePulse 1.8s ease-in-out infinite}
+.subnet{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(15,31,49,.95),rgba(9,19,33,.95));border-color:rgba(77,220,232,.16);transition:transform .25s ease,border-color .25s ease}
+.subnet:hover{transform:translateY(-3px);border-color:rgba(77,220,232,.55)}
+@keyframes architecturePulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.flow-arrow{animation:none}.arch-node,.subnet,.architecture{transition:none}}
+
+/* CLOUDOPS360 — PREMIUM OBSERVABILITY PANEL */
+.monitor-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(34,211,238,.10), transparent 42%),
+    linear-gradient(145deg, #101d30, #0a1422 78%);
+  border: 1px solid rgba(77,220,232,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 18px 45px rgba(0,0,0,.18);
+}
+.monitor-top {
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(77,220,232,.12);
+}
+.monitor-top h3 { letter-spacing: .2px; }
+.monitor-top p { font-size: 11px; }
+.metrics-grid { gap: 12px; }
+.metric {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(20,42,62,.88), rgba(9,20,34,.96));
+  border: 1px solid rgba(77,220,232,.17);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.metric::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(34,211,238,.7), transparent);
+  opacity: .55;
+}
+.metric:hover {
+  transform: translateY(-3px);
+  border-color: rgba(77,220,232,.48);
+  box-shadow: 0 10px 25px rgba(0,0,0,.2), 0 0 18px rgba(34,211,238,.07);
+}
+.metric small { font-size: 9px; letter-spacing: 1.25px; }
+.metric strong { text-shadow: 0 0 18px rgba(34,211,238,.13); }
+.chart-wrap {
+  height: 210px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(34,211,238,.09), transparent 65%),
+    linear-gradient(180deg, rgba(20,40,59,.58), rgba(7,16,29,.25));
+  border-color: rgba(77,220,232,.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+#cpuChart { filter: drop-shadow(0 0 5px rgba(69,226,239,.18)); }
+.chart-caption { letter-spacing: .7px; }
+.status-line {
+  border-top: 1px solid rgba(77,220,232,.12);
+  padding-top: 13px;
+  gap: 12px;
+}
+.status-line b { color: #d9f7ff; }
+@media (max-width: 700px) {
+  .monitor-card { padding: 15px; }
+  .chart-wrap { height: 175px; }
+  .status-line { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metric { transition: none; }
+}
+/* CLOUDOPS360 — FUTURISTIC CI/CD PIPELINE */
+.pipeline {
+  position: relative;
+  gap: 14px;
+  align-items: stretch;
+  isolation: isolate;
+}
+.pipe-step {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 12px 18px;
+  border: 1px solid rgba(77,220,232,.22);
+  border-radius: 15px;
+  background: radial-gradient(circle at 50% 0%, rgba(34,211,238,.12), transparent 62%), linear-gradient(145deg, rgba(19,39,60,.96), rgba(9,19,33,.98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 10px 26px rgba(0,0,0,.18);
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.pipe-step::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #45e2ef, transparent);
+  opacity: .65;
+}
+.pipe-step:hover {
+  transform: translateY(-6px);
+  border-color: rgba(77,220,232,.62);
+  box-shadow: 0 14px 32px rgba(0,0,0,.26), 0 0 24px rgba(34,211,238,.10);
+}
+.pipe-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  border: 1px solid rgba(77,220,232,.25);
+  border-radius: 15px;
+  background: rgba(34,211,238,.08);
+  font-size: 25px;
+  filter: drop-shadow(0 0 8px rgba(34,211,238,.18));
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.pipe-step:hover .pipe-icon {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 0 20px rgba(34,211,238,.16);
+}
+.pipe-step b {
+  color: #e8f7ff;
+  font-size: 12px;
+  letter-spacing: .25px;
+}
+.pipe-step small {
+  font-size: 9px;
+  letter-spacing: 1.15px;
+  margin-top: 8px;
+}
+.pipe-step:after {
+  content: "›";
+  right: -13px;
+  top: 43%;
+  color: #67e8f9;
+  font-size: 25px;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(34,211,238,.8);
+}
+.pipe-step:last-child:after { display: none; }
+@media (max-width: 700px) {
+  .pipeline { gap: 10px; }
+  .pipe-step { min-height: 128px; padding: 16px 8px; }
+  .pipe-icon { width: 44px; height: 44px; font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipe-step, .pipe-icon { transition: none; }
+}
+
+/* ==========================================
+   CLOUDOPS360 — PREMIUM ENGINEERING MODULES
+========================================== */
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.module-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 225px;
+  padding: 26px 23px;
+  border: 1px solid rgba(103,232,249,.17);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(34,211,238,.13), transparent 55%),
+    linear-gradient(145deg, rgba(18,39,64,.96), rgba(8,19,34,.98));
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.module-card:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+  opacity: .75;
+}
+
+.module-card:after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: -65px;
+  bottom: -75px;
+  border-radius: 50%;
+  background: rgba(34,211,238,.08);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.module-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(34,211,238,.55);
+  box-shadow: 0 18px 42px rgba(0,0,0,.35), 0 0 24px rgba(34,211,238,.09);
+}
+
+.module-card .card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 21px;
+  border: 1px solid rgba(103,232,249,.25);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(34,211,238,.19), rgba(34,211,238,.04));
+  color: #67e8f9;
+  font-size: 25px;
+  box-shadow: inset 0 0 18px rgba(34,211,238,.08), 0 0 18px rgba(34,211,238,.07);
+}
+
+.module-card h3 {
+  margin: 0 0 11px;
+  color: #e7f5ff;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -.25px;
+}
+
+.module-card p {
+  max-width: 340px;
+  min-height: 44px;
+  margin: 0 0 20px;
+  color: #91a8bd;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.module-card .module-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid rgba(52,211,153,.2);
+  border-radius: 30px;
+  background: rgba(16,185,129,.08);
+  color: #6ee7b7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.module-card .module-status.planned {
+  border-color: rgba(251,191,36,.22);
+  background: rgba(245,158,11,.08);
+  color: #fbbf24;
+}
+
+@media (max-width: 900px) {
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+  .module-card {
+    min-height: auto;
+    padding: 23px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-card {
+    transition: none;
+  }
+  .module-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ==========================================
+   CLOUDOPS360 — TECHNOLOGY ECOSYSTEM
+========================================== */
+
+#stack > .card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid rgba(103,232,249,.18);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 5% 0%, rgba(34,211,238,.10), transparent 50%),
+    linear-gradient(145deg, rgba(16,34,56,.96), rgba(7,17,31,.98));
+  box-shadow: 0 14px 35px rgba(0,0,0,.22);
+}
+
+#stack .tech-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 12px;
+}
+
+#stack .tech {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 10px;
+  border: 1px solid rgba(103,232,249,.19);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(23,49,73,.9), rgba(12,27,44,.95));
+  color: #c8e4f4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .25px;
+  text-align: center;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+#stack .tech:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34,211,238,.7);
+  color: #67e8f9;
+  box-shadow: 0 8px 22px rgba(34,211,238,.12);
+}
+
+#stack .tech.future {
+  border: 1px dashed rgba(251,191,36,.35);
+  background: rgba(245,158,11,.055);
+  color: #f5c66b;
+}
+
+#stack .tech.future:hover {
+  border-color: rgba(251,191,36,.75);
+  color: #fbbf24;
+  box-shadow: 0 8px 22px rgba(245,158,11,.10);
+}
+
+@media (max-width: 600px) {
+  #stack > .card {
+    padding: 16px;
+  }
+
+  #stack .tech-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  #stack .tech {
+    min-height: 44px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stack .tech {
+    transition: none;
+  }
+  #stack .tech:hover {
+    transform: none;
+  }
+}
+
+
+/* ==========================================
+   CLOUDOPS360 — ENGINEERING VISION
+========================================== */
+
+.about {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 42px 38px;
+  border: 1px solid rgba(103,232,249,.22);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 95% 5%, rgba(34,211,238,.16), transparent 42%),
+    linear-gradient(125deg, #142b43 0%, #0d1b2d 55%, #091522 100%);
+  box-shadow: 0 18px 45px rgba(0,0,0,.28);
+}
+
+.about:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  right: -85px;
+  top: -105px;
+  border: 1px solid rgba(103,232,249,.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px rgba(103,232,249,.025),
+              0 0 0 55px rgba(103,232,249,.02);
+}
+
+.about .kicker {
+  color: #22d3ee;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2.8px;
+}
+
+.about h2 {
+  margin: 19px 0 16px;
+  color: #eff9ff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3.2vw, 43px);
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+
+.about h2 .cyan {
+  color: #22d3ee;
+  text-shadow: 0 0 24px rgba(34,211,238,.2);
+}
+
+.about .eyebrow {
+  margin: 21px 0;
+  color: #67e8f9;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 3px;
+}
+
+.about .eyebrow:before {
+  width: 30px;
+  height: 2px;
+}
+
+.about p {
+  max-width: 850px;
+  margin: 0;
+  color: #a9bed1;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.footer {
+  margin-top: 30px;
+  padding: 20px 4px 8px;
+  border-top: 1px solid rgba(103,232,249,.16);
+  color: #8298ad;
+  font-size: 10px;
+  letter-spacing: .2px;
+}
+
+@media (max-width: 600px) {
+  .about {
+    padding: 29px 22px;
+  }
+
+  .about h2 {
+    font-size: 28px;
+    letter-spacing: -.7px;
+  }
+
+  .about p {
+    font-size: 12px;
+  }
+
+  .about .eyebrow {
+    letter-spacing: 2px;
+  }
+
+  .footer {
+    line-height: 1.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =====================================
+   CLOUDOPS360 — FEATURED PROJECTS
+===================================== */
+
+#projects .featured-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+#projects .project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(111, 190, 255, .16);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(20, 39, 67, .88), rgba(8, 19, 36, .96));
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+#projects .project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8, transparent);
+  opacity: .8;
+}
+
+#projects .project-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(56, 189, 248, .55);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .28), 0 0 22px rgba(56, 189, 248, .09);
+}
+
+#projects .project-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#projects .project-number {
+  color: #8ba9c8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+#projects .project-state {
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+#projects .project-state.live,
+#projects .project-state.complete {
+  color: #67e8c1;
+  border: 1px solid rgba(103, 232, 193, .25);
+  background: rgba(16, 185, 129, .09);
+}
+
+#projects .project-symbol {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 25px 0 17px;
+  border: 1px solid rgba(56, 189, 248, .25);
+  border-radius: 14px;
+  background: rgba(56, 189, 248, .09);
+  color: #67d5ff;
+  font-size: 25px;
+  box-shadow: 0 0 24px rgba(56, 189, 248, .08);
+}
+
+#projects .project-card h3 {
+  margin: 0 0 12px;
+  color: #edf6ff;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+#projects .project-card p {
+  min-height: 76px;
+  margin: 0 0 20px;
+  color: #9db1c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#projects .project-architecture {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 43px;
+  margin-bottom: 18px;
+  padding: 10px;
+  border: 1px solid rgba(132, 166, 205, .12);
+  border-radius: 10px;
+  background: rgba(3, 12, 25, .42);
+}
+
+#projects .project-architecture span {
+  color: #c8dcf2;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#projects .project-architecture i {
+  color: #38bdf8;
+  font-size: 12px;
+  font-style: normal;
+}
+
+#projects .project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+#projects .project-tech span {
+  padding: 6px 9px;
+  border: 1px solid rgba(125, 160, 198, .16);
+  border-radius: 7px;
+  background: rgba(125, 160, 198, .07);
+  color: #a9c4df;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#projects .project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(125, 160, 198, .13);
+  color: #55c9ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-decoration: none;
+}
+
+#projects .project-link:hover {
+  color: #a5e5ff;
+}
+
+#projects .project-note {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(125, 160, 198, .13);
+  color: #91a9c3;
+  font-size: 10px;
+}
+
+@media (max-width: 1000px) {
+  #projects .featured-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  #projects .featured-project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #projects .project-card p {
+    min-height: auto;
+  }
+}
+
+
+/* AWS PROJECT EVIDENCE GALLERY */
+#projects .project-gallery {
+  margin: 4px 0 20px;
+  padding: 13px;
+  border: 1px solid rgba(56, 189, 248, .16);
+  border-radius: 12px;
+  background: rgba(3, 12, 25, .38);
+}
+
+#projects .gallery-heading {
+  margin-bottom: 11px;
+  color: #72d5ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+#projects .project-gallery a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 9px;
+  padding: 7px;
+  border: 1px solid rgba(125, 160, 198, .12);
+  border-radius: 9px;
+  background: rgba(125, 160, 198, .045);
+  color: #c5d9ee;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+#projects .project-gallery a:hover {
+  border-color: rgba(56, 189, 248, .5);
+  background: rgba(56, 189, 248, .08);
+  transform: translateX(3px);
+}
+
+#projects .project-gallery img {
+  display: block;
+  width: 76px;
+  height: 48px;
+  object-fit: cover;
+  border: 1px solid rgba(125, 160, 198, .2);
+  border-radius: 6px;
+}
+
+
+/* CLOUDOPS360 — PREMIUM PROJECT CARDS V2 */
+
+#projects .project-card {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(56,189,248,.12), transparent 42%),
+    linear-gradient(145deg, #142b47, #081526 75%);
+  border: 1px solid rgba(103, 211, 255, .22);
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+
+#projects .project-card::before {
+  height: 3px;
+  background: linear-gradient(90deg, #22d3ee, #818cf8, #c084fc);
+  opacity: 1;
+}
+
+#projects .project-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(34,211,238,.65);
+  box-shadow: 0 22px 55px rgba(0,0,0,.35),
+              0 0 30px rgba(34,211,238,.12);
+}
+
+#projects .project-symbol {
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(34,211,238,.16), rgba(129,140,248,.13));
+  box-shadow: 0 0 28px rgba(34,211,238,.13);
+}
+
+#projects .project-architecture {
+  padding: 12px;
+  border: 1px solid rgba(56,189,248,.14);
+  border-radius: 12px;
+  background: rgba(3,12,25,.42);
+}
+
+#projects .project-architecture span {
+  padding: 6px 9px;
+  border: 1px solid rgba(56,189,248,.18);
+  border-radius: 7px;
+  background: rgba(56,189,248,.07);
+  color: #a5e5ff;
+}
+
+#projects .project-tech span {
+  border-radius: 7px;
+  transition: .25s ease;
+}
+
+#projects .project-tech span:hover {
+  border-color: rgba(34,211,238,.55);
+  color: #67e8f9;
+  transform: translateY(-2px);
+}
+
+#projects .project-link {
+  transition: .25s ease;
+}
+
+#projects .project-link:hover {
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(34,211,238,.4);
+}
+
+
+/* ==========================================
+   CLOUDOPS360 — RESOURCE INTELLIGENCE
+========================================== */
+
+#resource-intelligence .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+#resource-intelligence .resource-card {
+    position: relative;
+    padding: 26px;
+    min-height: 220px;
+    overflow: hidden;
+    border: 1px solid rgba(103, 232, 249, 0.16);
+    background: linear-gradient(145deg, rgba(18, 35, 59, 0.96), rgba(9, 20, 37, 0.98));
+    border-radius: 18px;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+#resource-intelligence .resource-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(103, 232, 249, 0.48);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25), 0 0 22px rgba(34, 211, 238, 0.08);
+}
+
+.resource-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.resource-card-top h3 {
+    margin: 9px 0 0;
+    font-size: 19px;
+    font-weight: 650;
+    color: #e5f3ff;
+}
+
+.resource-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    color: #67e8f9;
+    background: rgba(34, 211, 238, 0.10);
+    border: 1px solid rgba(103, 232, 249, 0.18);
+    font-size: 23px;
+}
+
+.resource-value {
+    margin-top: 27px;
+    font-size: 43px;
+    line-height: 1;
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    color: #f0f9ff;
+    font-variant-numeric: tabular-nums;
+}
+
+.resource-value small {
+    margin-left: 4px;
+    font-size: 19px;
+    color: #8da9c5;
+}
+
+.resource-track {
+    height: 9px;
+    margin-top: 22px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(148, 163, 184, 0.13);
+}
+
+.resource-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    transition: width 1s cubic-bezier(.2, .8, .2, 1);
+    box-shadow: 0 0 14px currentColor;
+}
+
+.cpu-fill {
+    color: #22d3ee;
+    background: linear-gradient(90deg, #0891b2, #67e8f9);
+}
+
+.ram-fill {
+    color: #818cf8;
+    background: linear-gradient(90deg, #6366f1, #a5b4fc);
+}
+
+.disk-fill {
+    color: #34d399;
+    background: linear-gradient(90deg, #059669, #6ee7b7);
+}
+
+.resource-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #91a9c1;
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+.resource-meta span:last-child {
+    color: #6ee7b7;
+    font-weight: 700;
+}
+
+.resource-footnote {
+    margin-top: 17px;
+    color: #7791aa;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-align: right;
+}
+
+@media (max-width: 900px) {
+    #resource-intelligence .resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #resource-intelligence .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #resource-intelligence .resource-card {
+        padding: 22px;
+    }
+
+    .resource-footnote {
+        text-align: left;
+        line-height: 1.7;
+    }
+}
+

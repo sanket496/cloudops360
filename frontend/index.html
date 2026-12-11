@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<title>CloudOps360 | Cloud Operations Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16;--panel:#0d1424;--panel2:#111c30;
+  --line:rgba(148,180,220,.13);--text:#edf5ff;
+  --muted:#8494ad;--cyan:#45e2ef;--blue:#648cff;
+  --green:#48e0a0;--purple:#a78bfa;--orange:#ffbd69;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:
+radial-gradient(ellipse at 75% 5%,rgba(43,111,220,.16),transparent 35%),
+radial-gradient(ellipse at 10% 45%,rgba(22,198,205,.08),transparent 35%),
+linear-gradient(145deg,#080d1a,#070b16 65%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;
+background-image:linear-gradient(rgba(125,160,210,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(125,160,210,.08) 1px,transparent 1px);
+background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:252px;position:fixed;inset:0 auto 0 0;padding:25px 17px;background:rgba(8,14,27,.91);border-right:1px solid var(--line);backdrop-filter:blur(18px);z-index:20;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 30px}
+.brand-icon{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#39dce9,#5479ff);display:grid;place-items:center;color:#06101d;font-size:21px;font-weight:900;box-shadow:0 0 28px #35dbe944}
+.brand-name{font:700 19px 'Space Grotesk';letter-spacing:-.8px}
+.brand-name span{color:var(--cyan)}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.nav-label{font-size:9px;font-weight:800;letter-spacing:2px;color:#63738d;padding:14px 11px 9px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:2px 0;border-radius:9px;color:#91a1b9;font-size:12px;font-weight:600;transition:.25s;border:1px solid transparent}
+.nav-link:hover,.nav-link.active{color:#eafaff;background:linear-gradient(90deg,#16334a88,#14203988);border-color:#45e2ef25}
+.nav-link.active{box-shadow:inset 2px 0 var(--cyan)}
+.nav-icon{width:18px;text-align:center;color:var(--cyan);font-size:15px}
+.sidebar-bottom{margin-top:auto}
+.system-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:#101a2a}
+.system-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);display:inline-block}
+.system-card p{font-size:10px;color:var(--muted);margin:9px 0 0}
+.main{margin-left:252px;width:calc(100% - 252px);padding:0 38px 50px}
+.topbar{height:72px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);margin-bottom:30px}
+.breadcrumb{font-size:11px;color:var(--muted)}
+.breadcrumb b{color:#eaf3ff}
+.top-right{display:flex;align-items:center;gap:16px}
+.region{border:1px solid var(--line);padding:8px 12px;border-radius:8px;font-size:10px;color:#aebed2;background:#101827}
+.live-label{font-size:10px;color:var(--green);font-weight:800;letter-spacing:1px}
+.hero{position:relative;overflow:hidden;border:1px solid #55cde52b;border-radius:19px;padding:39px 40px;margin-bottom:25px;background:linear-gradient(110deg,#101f34 0%,#101b31 55%,#112a3c 100%);min-height:260px}
+.hero:before{content:"";position:absolute;width:360px;height:360px;right:5%;top:-170px;border-radius:50%;border:1px solid #4de5f022;box-shadow:0 0 0 35px #4de5f00a,0 0 0 75px #4de5f008}
+.hero:after{content:"";position:absolute;width:220px;height:220px;right:13%;top:15px;border-radius:50%;background:radial-gradient(circle,#43d9eb18,transparent 68%);filter:blur(4px)}
+.eyebrow{font-size:9px;letter-spacing:2.5px;color:var(--cyan);font-weight:800;display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan)}
+.hero h1{font:700 clamp(32px,4.3vw,54px)/1.08 'Space Grotesk';letter-spacing:-2px;margin:20px 0 13px;max-width:650px}
+.hero h1 span{background:linear-gradient(90deg,#55e6ef,#83a8ff);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:590px;color:#a4b5cb;font-size:12px;line-height:1.9;margin:0}
+.hero-actions{display:flex;gap:11px;margin-top:23px;flex-wrap:wrap}
+.btn{padding:11px 16px;border-radius:8px;font-size:10px;font-weight:800;letter-spacing:.3px;display:inline-flex;align-items:center;gap:9px;transition:.25s}
+.btn-primary{background:linear-gradient(100deg,#42dbe7,#6c9cff);color:#07111f;box-shadow:0 8px 25px #42dbe72b}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px #42dbe744}
+.btn-outline{border:1px solid #9ab6d33a;color:#d9eaff;background:#ffffff08}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.section{margin-top:32px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px;gap:15px}
+.kicker{font-size:9px;color:var(--cyan);font-weight:800;letter-spacing:2px;margin-bottom:6px}
+.section h2{font:600 20px 'Space Grotesk';margin:0;letter-spacing:-.5px}
+.section-desc{font-size:10px;color:var(--muted);margin-top:6px}
+.mini-tag{font-size:9px;padding:7px 10px;border-radius:6px;background:#14263a;color:#9cb6d1;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#111c2d,#0d1524);border:1px solid var(--line);border-radius:13px;padding:17px;transition:.25s;min-width:0}
+.card:hover{transform:translateY(-3px);border-color:#4adce94c;box-shadow:0 12px 35px #0003}
+.card-label{font-size:9px;color:#8497b1;letter-spacing:1.3px;font-weight:800}
+.card-icon{width:34px;height:34px;border-radius:9px;background:#1b3449;color:var(--cyan);display:grid;place-items:center;font-size:16px;margin-bottom:15px}
+.card-value{font:700 25px 'Space Grotesk';margin:8px 0 5px;letter-spacing:-.7px}
+.card-note{font-size:10px;color:var(--muted)}
+.green{color:var(--green)!important}
+.cyan{color:var(--cyan)!important}
+.blue{color:#8baaff!important}
+.orange{color:var(--orange)!important}
+.two-col{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.architecture{padding:21px}
+.arch-flow{display:grid;grid-template-columns:1fr 25px 1fr 25px 1fr;align-items:center;gap:5px;margin:24px 0}
+.arch-node{min-height:100px;border:1px solid #4ddce82b;background:linear-gradient(145deg,#142a3e,#101a2b);border-radius:11px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px}
+.arch-node .symbol{font-size:24px;color:var(--cyan);margin-bottom:9px}
+.arch-node b{font-size:10px}
+.arch-node small{font-size:9px;color:var(--muted);margin-top:5px}
+.flow-arrow{color:var(--cyan);text-align:center;font-size:18px}
+.subnet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subnet{border:1px solid var(--line);border-radius:9px;padding:12px;background:#0b1422}
+.subnet b{font-size:10px;display:block;margin-bottom:5px}
+.subnet span{font-size:10px;color:var(--muted)}
+.detail-list{display:flex;flex-direction:column}
+.detail-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:10px}
+.detail-row:last-child{border:0}
+.detail-row span{color:var(--muted)}
+.detail-row b{text-align:right;font-weight:700}
+.monitor-card{padding:22px}
+.monitor-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.monitor-top h3{font:600 15px 'Space Grotesk';margin:0}
+.monitor-top p{font-size:10px;color:var(--muted);margin:6px 0}
+.api-pill{font-size:9px;color:var(--green);background:#123329;padding:7px 9px;border-radius:6px;white-space:nowrap}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.metric{padding:13px;background:#0a1422;border:1px solid var(--line);border-radius:9px;min-width:0}
+.metric small{font-size:8px;letter-spacing:1px;color:var(--muted);display:block;white-space:nowrap}
+.metric strong{display:block;font:700 19px 'Space Grotesk';margin-top:9px;overflow-wrap:anywhere}
+.chart-wrap{height:190px;position:relative;background:linear-gradient(180deg,#14283b66,#0b142000);border:1px solid var(--line);border-radius:10px;padding:8px;overflow:hidden}
+#cpuChart{width:100%;height:100%;display:block}
+.chart-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin:10px 1px}
+.status-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:13px;margin-top:12px;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
+.status-line b{color:#d8e6f8}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+.pipe-step{position:relative;text-align:center;background:#111c2d;border:1px solid var(--line);border-radius:11px;padding:17px 8px}
+.pipe-icon{font-size:23px;margin-bottom:11px}
+.pipe-step b{font-size:10px;display:block}
+.pipe-step small{display:block;color:var(--muted);font-size:8px;margin-top:6px}
+.pipe-step:after{content:"→";position:absolute;right:-12px;top:40%;z-index:2;color:var(--cyan);font-size:17px}
+.pipe-step:last-child:after{display:none}
+.planned{color:var(--orange)!important}
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.module-card{padding:19px;min-height:160px}
+.module-card .card-icon{margin-bottom:13px}
+.module-card h3{font:600 14px 'Space Grotesk';margin:0 0 8px}
+.module-card p{font-size:10px;line-height:1.7;color:var(--muted);margin:0 0 13px}
+.module-status{font-size:8px;letter-spacing:1px;font-weight:800;color:var(--cyan)}
+.tech-wrap{display:flex;gap:9px;flex-wrap:wrap}
+.tech{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:#111c2b;color:#b9cbe0;font-size:10px;transition:.2s}
+.tech:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.tech.future{border-style:dashed;color:#8d98a9}
+.about{padding:27px;background:linear-gradient(110deg,#12253a,#10192a);border:1px solid #4bdce828;border-radius:14px}
+.about h2{font:700 25px 'Space Grotesk';margin:12px 0}
+.about p{font-size:11px;line-height:1.9;color:#9eafc5;max-width:760px}
+.footer{border-top:1px solid var(--line);margin-top:35px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#71829b;font-size:9px}
+.mobile-head{display:none}
+@media(max-width:1100px){
+ .main{padding-left:25px;padding-right:25px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .metrics-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ .sidebar{position:relative;width:100%;height:auto;inset:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{padding:3px 4px 12px}
+ .sidebar .nav-label,.sidebar-bottom{display:none}
+ .sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:4px}
+ .nav-link{white-space:nowrap;padding:9px;font-size:10px}
+ .nav-icon{display:none}
+ .shell{display:block}
+ .main{margin:0;width:100%;padding:0 14px 35px}
+ .topbar{height:53px;margin-bottom:17px}
+ .hero{padding:27px 22px;min-height:0}
+ .hero h1{font-size:36px}
+ .hero:before{right:-220px}
+ .two-col{grid-template-columns:1fr}
+ .module-grid{grid-template-columns:1fr}
+ .pipeline{grid-template-columns:repeat(2,1fr)}
+ .pipe-step:after{display:none}
+ .architecture{padding:15px}
+ .arch-flow{grid-template-columns:1fr;gap:7px}
+ .arch-node{min-height:75px}
+ .flow-arrow{transform:rotate(90deg)}
+ .section-head{align-items:start}
+ .region{display:none}
+}
+@media(max-width:420px){
+ .grid{grid-template-columns:1fr 1fr;gap:8px}
+ .card{padding:13px}
+ .card-value{font-size:21px}
+ .metrics-grid{gap:7px}
+ .metric{padding:10px}
+ .metric strong{font-size:16px}
+ .pipeline{grid-template-columns:1fr 1fr}
+ .subnet-grid{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="/ultra.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">⌘</div>
+    <div><div class="brand-name">CloudOps<span>360</span></div><div class="brand-sub">CLOUD COMMAND CENTER</div></div>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <a class="nav-link active" href="#overview"><span class="nav-icon">◈</span>Overview</a>
+    <a class="nav-link" href="#infrastructure"><span class="nav-icon">☁</span>Infrastructure</a>
+    <a class="nav-link" href="#pipeline"><span class="nav-icon">⇄</span>DevOps Pipeline</a>
+    <a class="nav-link" href="#monitoring"><span class="nav-icon">⌁</span>Observability</a>
+    <a class="nav-link" href="#projects"><span class="nav-icon">▣</span>Featured Projects</a>
+    <a class="nav-link" href="#modules"><span class="nav-icon">▤</span>Project Modules</a>
+  </nav>
+  <div class="nav-label">PLATFORM</div>
+  <nav>
+    <a class="nav-link" href="#stack"><span class="nav-icon">⚙</span>Technology Stack</a>
+    <a class="nav-link" href="#about"><span class="nav-icon">ⓘ</span>About Platform</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="system-card">
+      <div class="system-top"><span class="dot"></span> PLATFORM STATUS</div>
+      <p>CloudOps360 workspace online</p>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="breadcrumb">Workspace / <b id="crumb">Overview</b></div>
+    <div class="top-right"><span class="region">☁ AWS Mumbai · ap-south-1</span><span class="live-label">● SYSTEM ONLINE</span></div>
+  </header>
+
+  <section class="hero" id="overview">
+    <div class="eyebrow">INTELLIGENT CLOUD OPERATIONS</div>
+    <h1>Engineering the<br><span>Cloud Command Center.</span></h1>
+    <p>A unified operations workspace for cloud infrastructure, observability and DevOps engineering. Built hands-on with AWS, Linux, Python and modern automation tools.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#monitoring">Explore Live Metrics ↗</a>
+      <a class="btn btn-outline" href="#infrastructure">View Architecture →</a>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit orbit-three"></div>
+      <div class="cloud-core">
+        <div class="cloud-glow"></div>
+        <svg viewBox="0 0 240 170" class="cloud-svg">
+          <defs>
+            <linearGradient id="cloudGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#b9fbff"/>
+              <stop offset="50%" stop-color="#37dfff"/>
+              <stop offset="100%" stop-color="#537cff"/>
+            </linearGradient>
+          </defs>
+          <path d="M55 133 C24 133 15 109 26 88 C34 71 51 65 70 69 C77 32 119 17 151 36 C169 46 178 63 178 80 C212 77 229 99 221 120 C217 132 204 139 188 139 Z"
+            fill="url(#cloudGradient)" fill-opacity=".16"
+            stroke="url(#cloudGradient)" stroke-width="3"/>
+          <path d="M55 133 C24 133 15 109 26 88 C34 71 51 65 70 69 C77 32 119 17 151 36 C169 46 178 63 178 80 C212 77 229 99 221 120"
+            fill="none" stroke="#aaf8ff" stroke-width="2" opacity=".8"/>
+          <path d="M85 103 L120 83 L155 103 M120 83 L120 127"
+            fill="none" stroke="#7defff" stroke-width="2" opacity=".9"/>
+          <circle cx="85" cy="103" r="6" fill="#b9fbff"/>
+          <circle cx="120" cy="83" r="7" fill="#ffffff"/>
+          <circle cx="155" cy="103" r="6" fill="#b9fbff"/>
+          <circle cx="120" cy="127" r="6" fill="#75aaff"/>
+        </svg>
+      </div>
+      <div class="node node-ec2"><span>▣</span> EC2 <b>ONLINE</b></div>
+      <div class="node node-vpc"><span>◇</span> VPC <b>ACTIVE</b></div>
+      <div class="node node-cw"><span>⌁</span> CLOUDWATCH <b>LIVE</b></div>
+      <div class="visual-caption">CLOUD INFRASTRUCTURE <span>● OPERATIONAL</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">DEPLOYMENT FOUNDATION</div><h2>Infrastructure Overview</h2><div class="section-desc">A snapshot of the deployed cloud environment.</div></div><span class="mini-tag">AWS · AP-SOUTH-1</span></div>
+    <div class="grid">
+      <div class="card"><div class="card-icon">▣</div><div class="card-label">COMPUTE</div><div class="card-value">01</div><div class="card-note"><span class="dot"></span> EC2 instance deployed</div></div>
+      <div class="card"><div class="card-icon">◇</div><div class="card-label">NETWORK</div><div class="card-value">1 VPC</div><div class="card-note">10.0.0.0/16 · Configured</div></div>
+      <div class="card"><div class="card-icon">▦</div><div class="card-label">SUBNETS</div><div class="card-value">02</div><div class="card-note">Public + Private</div></div>
+      <div class="card"><div class="card-icon">⌘</div><div class="card-label">WEB SERVICE</div><div class="card-value">Nginx</div><div class="card-note"><span class="dot"></span> HTTP service active</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="infrastructure">
+    <div class="section-head"><div><div class="kicker">AWS NETWORK TOPOLOGY</div><h2>Cloud Infrastructure</h2><div class="section-desc">Deployed AWS network foundation.</div></div><span class="mini-tag">NETWORK ARCHITECTURE</span></div>
+    <div class="two-col">
+      <div class="card architecture">
+        <div class="card-label">NETWORK ARCHITECTURE</div>
+        <div class="arch-flow">
+          <div class="arch-node"><div class="symbol">◎</div><b>Internet Gateway</b><small>cloudops360-igw</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="arch-node"><div class="symbol">☁</div><b>VPC Network</b><small>10.0.0.0/16</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="arch-node"><div class="symbol">▣</div><b>EC2 + Nginx</b><small>Public subnet</small></div>
+        </div>
+        <div class="subnet-grid">
+          <div class="subnet"><b class="cyan">PUBLIC SUBNET</b><span>10.0.1.0/24</span></div>
+          <div class="subnet"><b class="blue">PRIVATE SUBNET</b><span>10.0.2.0/24</span></div>
+        </div>
+        <div class="detail-row"><span>Instance type</span><b>t3.micro</b></div>
+        <div class="detail-row"><span>Private network</span><b>Isolated · No NAT route</b></div>
+      </div>
+      <div class="card architecture">
+        <div class="card-label">PLATFORM CONFIGURATION</div>
+        <h3 style="font:600 15px 'Space Grotesk';margin:10px 0 8px">Environment Status</h3>
+        <div class="detail-list">
+          <div class="detail-row"><span>Cloud provider</span><b>AWS</b></div>
+          <div class="detail-row"><span>Region</span><b>ap-south-1</b></div>
+          <div class="detail-row"><span>Operating system</span><b>Amazon Linux 2023</b></div>
+          <div class="detail-row"><span>Web server</span><b class="green">● Active</b></div>
+          <div class="detail-row"><span>Backend service</span><b>Gunicorn</b></div>
+          <div class="detail-row"><span>API endpoint</span><b class="green">● Connected</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="system-intelligence">
+    <div class="section-head">
+      <div>
+        <div class="kicker">LIVE SERVER TELEMETRY</div>
+        <h2>System Intelligence</h2>
+        <div class="section-desc">Real-time operating system and EC2 host information from the CloudOps360 backend.</div>
+      </div>
+      <span class="mini-tag" id="system-status">● CONNECTING</span>
+    </div>
+
+    <div class="grid-3" id="system-grid">
+      <div class="card system-card"><div class="card-label">HOSTNAME</div><div class="card-value" id="sys-hostname">Loading...</div></div>
+      <div class="card system-card"><div class="card-label">OPERATING SYSTEM</div><div class="card-value" id="sys-os">Loading...</div></div>
+      <div class="card system-card"><div class="card-label">PYTHON VERSION</div><div class="card-value" id="sys-python">Loading...</div></div>
+      <div class="card system-card"><div class="card-label">SERVER UPTIME</div><div class="card-value" id="sys-uptime">Loading...</div></div>
+      <div class="card system-card"><div class="card-label">BOOT TIME (UTC)</div><div class="card-value" id="sys-boot">Loading...</div></div>
+      <div class="card system-card"><div class="card-label">SERVER TIME (UTC)</div><div class="card-value" id="sys-time">Loading...</div></div>
+      <div class="card system-card"><div class="card-label">TOTAL RAM</div><div class="card-value" id="ram-total">Loading...</div></div>
+      <div class="card system-card"><div class="card-label">USED RAM</div><div class="card-value" id="ram-used">Loading...</div></div>
+      <div class="card system-card"><div class="card-label">RAM USAGE</div><div class="card-value" id="ram-percent">Loading...</div></div>
+    </div>
+  </section>
+
+
+  <section class="section" id="resource-intelligence">
+    <div class="section-head">
+      <div>
+        <div class="kicker">REAL-TIME RESOURCE TELEMETRY</div>
+        <h2>Resource Intelligence</h2>
+        <div class="section-desc">Live infrastructure performance across compute, memory and storage.</div>
+      </div>
+      <span class="mini-tag" id="resource-status">● INITIALIZING</span>
+    </div>
+
+    <div class="resource-grid">
+
+      <div class="card resource-card">
+        <div class="resource-card-top">
+          <div>
+            <div class="card-label">COMPUTE PERFORMANCE</div>
+            <h3>CPU Utilization</h3>
+          </div>
+          <span class="resource-icon">◈</span>
+        </div>
+        <div class="resource-value" id="resource-cpu">--<small>%</small></div>
+        <div class="resource-track"><div class="resource-fill cpu-fill" id="resource-cpu-bar"></div></div>
+        <div class="resource-meta">
+          <span>AWS CloudWatch</span>
+          <span id="resource-cpu-health">Waiting...</span>
+        </div>
+      </div>
+
+      <div class="card resource-card">
+        <div class="resource-card-top">
+          <div>
+            <div class="card-label">MEMORY PERFORMANCE</div>
+            <h3>RAM Utilization</h3>
+          </div>
+          <span class="resource-icon">▤</span>
+        </div>
+        <div class="resource-value" id="resource-ram">--<small>%</small></div>
+        <div class="resource-track"><div class="resource-fill ram-fill" id="resource-ram-bar"></div></div>
+        <div class="resource-meta">
+          <span id="resource-ram-detail">Loading memory...</span>
+          <span id="resource-ram-health">Waiting...</span>
+        </div>
+      </div>
+
+      <div class="card resource-card">
+        <div class="resource-card-top">
+          <div>
+            <div class="card-label">STORAGE PERFORMANCE</div>
+            <h3>Disk Utilization</h3>
+          </div>
+          <span class="resource-icon">▧</span>
+        </div>
+        <div class="resource-value" id="resource-disk">--<small>%</small></div>
+        <div class="resource-track"><div class="resource-fill disk-fill" id="resource-disk-bar"></div></div>
+        <div class="resource-meta">
+          <span id="resource-disk-detail">Loading storage...</span>
+          <span id="resource-disk-health">Waiting...</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="resource-footnote">LIVE DATA · AWS CLOUDWATCH + LINUX SYSTEM TELEMETRY · AUTO REFRESH</div>
+  </section>
+
+  <section class="section" id="monitoring">
+    <div class="section-head"><div><div class="kicker">AWS CLOUDWATCH TELEMETRY</div><h2>Live Observability</h2><div class="section-desc">EC2 performance signals from AWS CloudWatch.</div></div><span class="mini-tag">30 SEC REFRESH</span></div>
+    <div class="card monitor-card">
+      <div class="monitor-top">
+        <div><h3>EC2 Performance Monitor</h3><p>CPU utilization · Last 60 minutes</p></div>
+        <span class="api-pill" id="apiStatus">● CONNECTING API</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric"><small>CPU UTILIZATION</small><strong class="cyan" id="cpuValue">--%</strong></div>
+        <div class="metric"><small>INSTANCE STATUS</small><strong class="green" id="instanceStatus">--</strong></div>
+        <div class="metric"><small>AWS REGION</small><strong>ap-south-1</strong></div>
+        <div class="metric"><small>DATA POINTS</small><strong id="pointCount">--</strong></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="cpuChart" viewBox="0 0 900 180" preserveAspectRatio="none" role="img" aria-label="CPU performance history chart">
+          <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#45e2ef" stop-opacity=".28"/><stop offset="100%" stop-color="#45e2ef" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="#8ca8c0" stroke-opacity=".13" stroke-dasharray="4 7"><path d="M0 35H900 M0 80H900 M0 125H900 M0 170H900"/></g>
+          <text x="20" y="22" fill="#8494ad" font-size="10">Waiting for CloudWatch data...</text>
+        </svg>
+      </div>
+      <div class="chart-caption"><span>OLDEST READING</span><span id="updated">Waiting for first update</span><span>LATEST READING</span></div>
+      <div class="status-line"><span>Connected EC2 instance <b id="instanceId">Loading...</b></span><span>Data source <b>AWS CloudWatch</b></span><span>Refresh interval <b>30 seconds</b></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline">
+    <div class="section-head"><div><div class="kicker">WORKFLOW DESIGN</div><h2>DevOps Delivery Workflow</h2><div class="section-desc">Planned integration architecture · Not yet connected.</div></div><span class="mini-tag planned">ROADMAP</span></div>
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-icon">⌨</div><b>Developer</b><small class="green">SOURCE</small></div>
+      <div class="pipe-step"><div class="pipe-icon">🐙</div><b>GitHub</b><small class="green">REPOSITORY</small></div>
+      <div class="pipe-step"><div class="pipe-icon">⚙</div><b>Jenkins</b><small class="planned">PLANNED</small></div>
+      <div class="pipe-step"><div class="pipe-icon">🐳</div><b>Docker</b><small class="planned">PLANNED</small></div>
+      <div class="pipe-step"><div class="pipe-icon">☁</div><b>AWS</b><small class="green">DEPLOYMENT HOST</small></div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section-head">
+      <div>
+        <div class="kicker">ENGINEERING PORTFOLIO</div>
+        <h2>Featured Projects</h2>
+        <div class="section-desc">Hands-on cloud engineering projects built with AWS and modern infrastructure tools.</div>
+      </div>
+      <span class="mini-tag">3 PROJECTS</span>
+    </div>
+
+    <div class="featured-project-grid">
+
+      <article class="card project-card">
+        <div class="project-topline">
+          <span class="project-number">01 / MONITORING</span>
+          <span class="project-state live">COMPLETED</span>
+        </div>
+        <div class="project-symbol">◉</div>
+        <h3>AWS Monitoring &amp; Alerting System</h3>
+        <p>EC2 performance monitoring with CloudWatch alarms and automated email notifications through Amazon SNS.</p>
+        <div class="project-architecture">
+          <span>EC2</span><i>→</i><span>CloudWatch</span><i>→</i><span>SNS</span><i>→</i><span>Email</span>
+        </div>
+        <div class="project-tech">
+          <span>AWS</span><span>IAM</span><span>SSM</span><span>Linux</span>
+        </div>
+
+        <div class="project-gallery">
+          <div class="gallery-heading">AWS IMPLEMENTATION EVIDENCE</div>
+          <a href="/images/projects/cloudwatch-alarm.png" target="_blank">
+            <img src="/images/projects/cloudwatch-alarm.png" alt="AWS CloudWatch CPU alarm screenshot">
+            <span>CloudWatch Alarm</span>
+          </a>
+          <a href="/images/projects/cloudwatch-dashboard.png" target="_blank">
+            <img src="/images/projects/cloudwatch-dashboard.png" alt="AWS CloudWatch monitoring dashboard screenshot">
+            <span>Monitoring Dashboard</span>
+          </a>
+          <a href="/images/projects/sns-email-alert.png" target="_blank">
+            <img src="/images/projects/sns-email-alert.png" alt="Amazon SNS email alert screenshot">
+            <span>SNS Email Alert</span>
+          </a>
+        </div>
+
+        <a class="project-link" href="https://github.com/sanket496/aws-monitoring-alerting-system" target="_blank" rel="noopener noreferrer">EXPLORE SOURCE CODE ↗</a>
+      </article>
+
+      <article class="card project-card">
+        <div class="project-topline">
+          <span class="project-number">02 / WEB HOSTING</span>
+          <span class="project-state complete">PROJECT BUILT</span>
+        </div>
+        <div class="project-symbol">▤</div>
+        <h3>AWS Static Website Hosting</h3>
+        <p>Static website hosted using Amazon S3 with CloudWatch monitoring and a dedicated monitoring dashboard.</p>
+        <div class="project-architecture">
+          <span>Website</span><i>→</i><span>Amazon S3</span><i>→</i><span>CloudWatch</span>
+        </div>
+        <div class="project-tech">
+          <span>S3</span><span>CloudWatch</span><span>HTML</span><span>CSS</span>
+        </div>
+        <div class="project-note">Bucket: sanket-static-website-2026</div>
+      </article>
+
+      <article class="card project-card">
+        <div class="project-topline">
+          <span class="project-number">03 / CLOUD PLATFORM</span>
+          <span class="project-state live">LIVE PLATFORM</span>
+        </div>
+        <div class="project-symbol">⌘</div>
+        <h3>CloudOps360 Command Center</h3>
+        <p>A cloud operations dashboard hosted on AWS EC2, with a Python API, Nginx reverse proxy and live CloudWatch CPU telemetry.</p>
+        <div class="project-architecture">
+          <span>EC2</span><i>→</i><span>Flask API</span><i>→</i><span>CloudWatch</span>
+        </div>
+        <div class="project-tech">
+          <span>AWS</span><span>Python</span><span>Nginx</span><span>Gunicorn</span>
+        </div>
+        <a class="project-link" href="http://13.201.49.126" target="_blank" rel="noopener noreferrer">OPEN LIVE PLATFORM ↗</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="modules">
+    <div class="section-head"><div><div class="kicker">PLATFORM ROADMAP</div><h2>Engineering Modules</h2><div class="section-desc">Core capabilities and planned extensions.</div></div></div>
+    <div class="module-grid">
+      <div class="card module-card"><div class="card-icon">☁</div><h3>Cloud Infrastructure</h3><p>VPC, subnet design, routing, security groups and EC2 deployment.</p><div class="module-status">● FOUNDATION</div></div>
+      <div class="card module-card"><div class="card-icon">⌘</div><h3>Automation Engine</h3><p>Linux scripting, Ansible configuration and repeatable operations.</p><div class="module-status planned">◷ PLANNED</div></div>
+      <div class="card module-card"><div class="card-icon">▥</div><h3>Observability</h3><p>CloudWatch metrics, performance history and monitoring visibility.</p><div class="module-status">● LIVE CPU METRICS</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="section-head"><div><div class="kicker">TOOLS & TECHNOLOGIES</div><h2>Technology Ecosystem</h2><div class="section-desc">Technologies used in the platform and future roadmap.</div></div></div>
+    <div class="card"><div class="tech-wrap">
+      <span class="tech">AWS</span><span class="tech">EC2</span><span class="tech">VPC</span><span class="tech">Linux</span><span class="tech">Nginx</span><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">Gunicorn</span><span class="tech">CloudWatch</span><span class="tech">Git</span><span class="tech">GitHub</span><span class="tech future">Docker · Planned</span><span class="tech future">Ansible · Planned</span><span class="tech future">Jenkins · Planned</span>
+    </div></div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="about">
+      <div class="kicker">THE ENGINEERING VISION</div>
+      <h2>Engineering the Cloud.<br><span class="cyan">Automating the Future.</span></h2>
+      <div class="eyebrow">BUILD · AUTOMATE · OBSERVE</div>
+      <p>CloudOps360 is a hands-on cloud and DevOps portfolio platform demonstrating practical AWS infrastructure, a Python API, Nginx reverse proxy and CloudWatch monitoring. Built to learn, engineer and operate reliable cloud systems.</p>
+    </div>
+  </section>
+  <footer class="footer"><span>© 2026 CloudOps360 · Cloud Operations Platform</span><span>Built with AWS · Linux · Python · Nginx</span></footer>
+</main>
+</div>
+
+<script>
+const API='/api/metrics';
+
+function getMetricValue(point){
+  if(typeof point==='number') return point;
+  if(Array.isArray(point)) return Number(point[1] ?? point[0] ?? 0);
+  return Number(point.Average ?? point.average ?? point.value ?? point.cpu ?? point.Maximum ?? point.max ?? 0);
+}
+
+function drawChart(points){
+  const svg=document.getElementById('cpuChart');
+  const valid=(points||[]).map(getMetricValue).filter(Number.isFinite);
+  if(!valid.length){
+    svg.innerHTML='<text x="20" y="35" fill="#8494ad" font-size="12">No CPU datapoints available yet.</text>';
+    return;
+  }
+  const W=900,H=180,pad=18;
+  const max=Math.max(5,...valid)*1.25;
+  const coords=valid.map((v,i)=>{
+    const x=pad+(i/Math.max(1,valid.length-1))*(W-pad*2);
+    const y=H-pad-(v/max)*(H-pad*2);
+    return [x,y];
+  });
+  const line=coords.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area=line+' L '+coords[coords.length-1][0]+' '+(H-pad)+' L '+coords[0][0]+' '+(H-pad)+' Z';
+  svg.innerHTML=`
+    <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#45e2ef" stop-opacity=".30"/><stop offset="100%" stop-color="#45e2ef" stop-opacity="0"/></linearGradient></defs>
+    <g stroke="#8ca8c0" stroke-opacity=".13" stroke-dasharray="4 7">
+      <path d="M0 35H900 M0 80H900 M0 125H900 M0 170H900"/>
+    </g>
+    <path d="${area}" fill="url(#areaFill)"/>
+    <path d="${line}" fill="none" stroke="#45e2ef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${coords[coords.length-1][0]}" cy="${coords[coords.length-1][1]}" r="5" fill="#45e2ef" stroke="#dffcff" stroke-width="2"/>
+  `;
+}
+
+async function loadMetrics(){
+  const status=document.getElementById('apiStatus');
+  try{
+    const response=await fetch(API,{cache:'no-store'});
+    if(!response.ok) throw new Error('API HTTP '+response.status);
+    const data=await response.json();
+    if(data.status==='error') throw new Error(data.message||'CloudWatch error');
+
+    document.getElementById('cpuValue').textContent=
+      data.latest_cpu===null || data.latest_cpu===undefined
+      ? '--%' : Number(data.latest_cpu).toFixed(2)+'%';
+
+    document.getElementById('instanceStatus').textContent='CONNECTED';
+    document.getElementById('pointCount').textContent=(data.datapoints||[]).length;
+    document.getElementById('instanceId').textContent=data.instance_id||'Connected';
+    document.getElementById('updated').textContent='Updated '+new Date().toLocaleTimeString();
+    status.textContent='● LIVE API CONNECTED';
+    status.style.color='#48e0a0';
+    drawChart(data.datapoints||[]);
+  }catch(error){
+    status.textContent='● API ERROR';
+    status.style.color='#ff8b8b';
+    document.getElementById('instanceStatus').textContent='ERROR';
+    console.error('CloudOps360 metrics:',error);
+  }
+}
+loadMetrics();
+setInterval(loadMetrics,30000);
+
+
+async function loadSystemInfo(){
+  const status = document.getElementById('system-status');
+
+  try {
+    const response = await fetch('/api/system', {cache:'no-store'});
+    if (!response.ok) throw new Error('API HTTP ' + response.status);
+
+    const data = await response.json();
+
+    document.getElementById('sys-hostname').textContent = data.hostname;
+    document.getElementById('sys-os').textContent =
+      data.operating_system + ' · ' + data.os_release;
+    document.getElementById('sys-python').textContent = data.python_version;
+
+    const hours = Math.floor(data.uptime_seconds / 3600);
+    const minutes = Math.floor((data.uptime_seconds % 3600) / 60);
+    const seconds = data.uptime_seconds % 60;
+
+    document.getElementById('sys-uptime').textContent =
+      hours + 'h ' + minutes + 'm ' + seconds + 's';
+
+    document.getElementById('sys-boot').textContent =
+      new Date(data.boot_time_utc).toLocaleString();
+
+    document.getElementById('sys-time').textContent =
+      new Date(data.current_time_utc).toLocaleTimeString();
+
+    status.textContent = '● SYSTEM ONLINE';
+    status.style.color = '#48e0a0';
+
+  } catch(error) {
+    status.textContent = '● SYSTEM API ERROR';
+    status.style.color = '#ff8b8b';
+    console.error('CloudOps360 system:', error);
+  }
+}
+
+async function loadMemoryInfo(){
+  try {
+    const response = await fetch('/api/memory', {cache:'no-store'});
+    if (!response.ok) throw new Error('Memory API failed');
+
+    const data = await response.json();
+
+    document.getElementById('ram-total').textContent = data.total_mb + ' MB';
+    document.getElementById('ram-used').textContent = data.used_mb + ' MB';
+    document.getElementById('ram-percent').textContent = data.usage_percent + '%';
+
+  } catch(error) {
+    console.error('CloudOps360 memory:', error);
+  }
+}
+
+loadSystemInfo();
+setInterval(loadSystemInfo, 10000);
+
+loadMemoryInfo();
+setInterval(loadMemoryInfo, 10000);
+
+const navLinks=document.querySelectorAll('.nav-link');
+const crumb=document.getElementById('crumb');
+navLinks.forEach(link=>{
+  link.addEventListener('click',()=>{
+    navLinks.forEach(item=>item.classList.remove('active'));
+    link.classList.add('active');
+    crumb.textContent=link.textContent.trim();
+  });
+});
+
+/* ==========================================
+   CLOUDOPS360 — RESOURCE INTELLIGENCE
+========================================== */
+
+function setResourceValue(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.innerHTML = value + '<small>%</small>';
+}
+
+function setResourceBar(id, value) {
+    const element = document.getElementById(id);
+    if (element) {
+        const percentage = Math.max(0, Math.min(100, Number(value)));
+        element.style.width = percentage + '%';
+    }
+}
+
+function setResourceHealth(id, value) {
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    const percentage = Number(value);
+
+    if (percentage >= 85) {
+        element.textContent = '● CRITICAL';
+        element.style.color = '#ff6b6b';
+    } else if (percentage >= 70) {
+        element.textContent = '● WARNING';
+        element.style.color = '#fbbf24';
+    } else {
+        element.textContent = '● HEALTHY';
+        element.style.color = '#6ee7b7';
+    }
+}
+
+async function loadResourceIntelligence() {
+    const status = document.getElementById('resource-status');
+
+    try {
+        const [cpuResponse, ramResponse, diskResponse] =
+            await Promise.all([
+                fetch('/api/metrics', {cache: 'no-store'}),
+                fetch('/api/memory', {cache: 'no-store'}),
+                fetch('/api/disk', {cache: 'no-store'})
+            ]);
+
+        if (!cpuResponse.ok || !ramResponse.ok || !diskResponse.ok) {
+            throw new Error('Resource API request failed');
+        }
+
+        const [cpuData, ramData, diskData] = await Promise.all([
+            cpuResponse.json(),
+            ramResponse.json(),
+            diskResponse.json()
+        ]);
+
+        if (cpuData.status === 'error') {
+            throw new Error(cpuData.message || 'CPU API error');
+        }
+
+        const cpu = Number(cpuData.latest_cpu);
+        const ram = Number(ramData.usage_percent);
+        const disk = Number(diskData.usage_percent);
+
+        if (![cpu, ram, disk].every(Number.isFinite)) {
+            throw new Error('Invalid resource data');
+        }
+
+        setResourceValue('resource-cpu', cpu.toFixed(2));
+        setResourceValue('resource-ram', ram.toFixed(2));
+        setResourceValue('resource-disk', disk.toFixed(2));
+
+        setResourceBar('resource-cpu-bar', cpu);
+        setResourceBar('resource-ram-bar', ram);
+        setResourceBar('resource-disk-bar', disk);
+
+        setResourceHealth('resource-cpu-health', cpu);
+        setResourceHealth('resource-ram-health', ram);
+        setResourceHealth('resource-disk-health', disk);
+
+        document.getElementById('resource-ram-detail').textContent =
+            ramData.used_mb + ' MB / ' + ramData.total_mb + ' MB';
+
+        document.getElementById('resource-disk-detail').textContent =
+            diskData.used_gb + ' GB / ' + diskData.total_gb + ' GB';
+
+        status.textContent = '● LIVE TELEMETRY CONNECTED';
+        status.style.color = '#6ee7b7';
+
+    } catch (error) {
+        status.textContent = '● TELEMETRY ERROR';
+        status.style.color = '#ff8b8b';
+        console.error('Resource Intelligence:', error);
+    }
+}
+
+loadResourceIntelligence();
+setInterval(loadResourceIntelligence, 10000);
+
+</script>
+</body>
+</html>
